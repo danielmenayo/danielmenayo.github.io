@@ -10,6 +10,11 @@
           var sameSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
           if (pref === 'en' && d.lang === 'es' && location.pathname === '/' && !sameSite && !location.hash) location.replace('/en/');
           if (sessionStorage.getItem('pt') === '1') d.classList.add('pt-in');
+          // Bienvenida: solo al llegar a la portada, una vez por visita
+          if (d.classList.contains('motion') && /^\/(en\/?)?$/.test(location.pathname) && !location.hash && !sessionStorage.getItem('welcome')) {
+            d.classList.add('intro');
+            sessionStorage.setItem('welcome', '1');
+          }
         } catch (e) {}
       })();
     </script><link rel="stylesheet" href="/_astro/Arrow.DPA82CoJ.css"><style>.nf[data-astro-cid-ibpinaeu]{min-height:100svh;padding-top:var(--nav-h);flex-direction:column;justify-content:center;gap:1.5rem;display:flex}.nf-links[data-astro-cid-ibpinaeu]{flex-wrap:wrap;gap:.75rem;display:flex}
